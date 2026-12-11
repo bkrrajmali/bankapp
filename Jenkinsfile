@@ -2,6 +2,7 @@ pipeline {
     agent any
     tools {
         maven 'maven'
+        jdk 'jdk21'
     }
 
     stages {
@@ -19,5 +20,13 @@ pipeline {
                 }
             }
         }
+      stage ('Maven Test') {
+            steps {
+                echo "This is Maven test Stage"
+                dir('backend') {
+                    sh 'mvn -B test'
+                }
+            }
+        } 
     }
 }
