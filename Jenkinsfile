@@ -26,12 +26,13 @@ pipeline {
                 dir('backend') {
                     sh 'mvn -B test'
                 }
+            }
         post {
             always {
                     junit '**/target/surefire-reports/*.xml'
                 }
             }
-        } 
+      } 
     stage ('Frontend Test') {
             steps {
                 echo "This is Frontend NODEJS  Test Stage"
@@ -48,7 +49,6 @@ pipeline {
             }
         post {
         always {
-            // Archive the scan report regardless of whether vulnerabilities were found
             archiveArtifacts artifacts: 'trivy-fs-report.txt', allowEmptyArchive: true
         }
       }
