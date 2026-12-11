@@ -36,5 +36,6 @@ pipeline {
                    sh 'npm test'
                 }
             }
+        }
     }
 }
