@@ -26,6 +26,10 @@ pipeline {
                 dir('backend') {
                     sh 'mvn -B test'
                 }
+        post {
+            always {
+                    junit '**/target/surefire-reports/*.xml'
+                }
             }
         } 
     stage ('Frontend Test') {
@@ -42,6 +46,12 @@ pipeline {
                 echo "Trivy Scan Started"
                 sh 'trivy fs --format table --output trivy-fs-report.txt  --severity HIGH,CRITICAL .'
             }
+        post {
+        always {
+            // Archive the scan report regardless of whether vulnerabilities were found
+            archiveArtifacts artifacts: 'trivy-fs-report.txt', allowEmptyArchive: true
         }
+      }
     }
+  }
 }
