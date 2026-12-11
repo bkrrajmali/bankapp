@@ -58,7 +58,7 @@ pipeline {
         SCANNER_HOME = tool 'sonarscanner'
     }
     steps {
-        withSonarQubeEnv('SonarQube-Server') { // Name configured in Jenkins System Config
+        withSonarQubeEnv('sonarserver') { // Name configured in Jenkins System Config
                     sh '''
                       $SCANNER_HOME/bin/sonar-scanner \
                           -Dsonar.organization=bkrrajmali \
