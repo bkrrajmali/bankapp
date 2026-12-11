@@ -28,5 +28,13 @@ pipeline {
                 }
             }
         } 
+    stage ('Frontend Test') {
+            steps {
+                echo "This is Frontend NODEJS  Test Stage"
+                dir('frontend') {
+                   sh 'npm install'
+                   sh 'npm test'
+                }
+            }
     }
 }
