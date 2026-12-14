@@ -4,11 +4,17 @@ pipeline {
         maven 'maven'
         jdk 'jdk21'
     }
+    environment {
+        BACKEND_IMAGE   = "bank-backend"
+        IMAGE_TAG       = "latest"
+        FRONTEND_IMAGE  = "bank-frontend"
+
+    }
 
     stages {
         stage ('CheckOut from Git') {
             steps {
-                git branch: 'prod', url:'https://github.com/bkrrajmali/bankapp.git'
+                git branch: 'prod', url:'https://github.com/bkrishna1104/bankapp.git'
             }
         }
 
@@ -83,5 +89,14 @@ pipeline {
                 }
             }
         }
+     stage ('Docker Build'){
+        steps {
+            echo "Docker Build Started"
+            sh '''
+                    docker build --pull -t ${BACKEND_IMAGE}:${IMAGE_TAG} backend
+                    docker build --pull -t ${FRONTEND_IMAGE}:${IMAGE_TAG} frontend
+                '''
+        }
+     }
     }
 }
