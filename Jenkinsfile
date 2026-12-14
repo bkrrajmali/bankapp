@@ -139,6 +139,7 @@ pipeline {
             EKS_CLUSTER ="demoeks"
             K8S_NAMESPACE="bank"
         }
+        steps {
          withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-cred']]){
             script {
                 echo "AWS Login to EKS Started" 
@@ -152,6 +153,7 @@ pipeline {
                 '''
             }
          }
-     }
+      }
+    }
     }
 }
