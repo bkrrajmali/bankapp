@@ -137,3 +137,6 @@ If your public IP changes later:
     --protocol tcp --port 5432 --cidr \$(curl -s https://checkip.amazonaws.com)/32
 ===================================================
 EOF
+
+aws ecr create-repository --repository-name bank-backend  --region us-east-1
+aws ecr create-repository --repository-name bank-frontend --region us-east-1

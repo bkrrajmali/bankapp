@@ -8,6 +8,10 @@ pipeline {
         BACKEND_IMAGE   = "bank-backend"
         IMAGE_TAG       = "latest"
         FRONTEND_IMAGE  = "bank-frontend"
+        AWS_REGION  = "us-east-1"
+        ECR_REGISTRY = "175157388210.dkr.ecr.us-east-1.amazonaws.com"
+        BACKEND_FULL = "${ECR_REGISTRY}/${BACKEND_IMAGE}:${IMAGE_TAG}"
+        FRONTEND_FULL = "${ECR_REGISTRY}/${FRONTEND_IMAGE}:${IMAGE_TAG}"
 
     }
 
@@ -97,6 +101,38 @@ pipeline {
                     docker build --pull -t ${FRONTEND_IMAGE}:${IMAGE_TAG} frontend
                 '''
         }
+      }
+      stage ('Image scan by Trivy') {
+        steps {
+            echo "trivy scan started"
+            sh '''
+                for IMAGE in ${BACKEND_IMAGE}:${IMAGE_TAG} ${FRONTEND_IMAGE}:${IMAGE_TAG}; do
+                trivy image --no-progress --severity HIGH,CRITICAL --exit-code 0 $IMAGE
+                done
+             '''
+        }
+      }
+     stage('AWS login to ECR') {
+        steps {
+              withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-cred']]){
+                echo "AWS ECR Login Started"
+                sh '''
+                aws ecr get-login-password --region $AWS_REGION | \
+                docker login --username AWS --password-stdin $ECR_REGISTRY
+                '''
+        }
+      }
+     }
+     stage ('Docker PUSH to ECR'){
+        steps {
+            echo "Docker Push Started"
+            sh '''
+            docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} $BACKEND_FULL
+            docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} $FRONTEND_FULL
+            docker push $BACKEND_FULL
+            docker push $FRONTEND_FULL
+            '''
+         }
      }
     }
 }
