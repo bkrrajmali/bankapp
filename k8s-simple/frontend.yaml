@@ -24,7 +24,6 @@ spec:
 
 
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
@@ -34,7 +33,7 @@ spec:
   # Omitting 'type' defaults to ClusterIP (internal cluster access only)
     type: LoadBalancer
     selector:
-    app: frontend
+      app: frontend
     ports:
       - port: 80        # Port exposed by the Service inside the cluster
         targetPort: 3000  # Port the container is listening on (containerPort)
