@@ -12,6 +12,9 @@ COPY --from=build /app/target/app.jar app.jar
 
 RUN addgroup -S -g 1001 app && adduser -S -u 1001 -G app app
 
+ENV SPRING_FLYWAY_BASELINE_ON_MIGRATE=true \
+    SPRING_FLYWAY_BASELINE_VERSION=2
+
 USER 1001
 EXPOSE 8080
 ENTRYPOINT [ "java","-XX:MaxRAMPercentage=75", "-jar", "app.jar" ]
