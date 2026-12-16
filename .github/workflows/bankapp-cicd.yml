@@ -20,9 +20,9 @@ env:
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
-steps:
-  - name: CheckOut From Git
-    uses: actions/checkout@v7
+    steps:
+     - name: CheckOut From Git
+       uses: actions/checkout@v7
 
 
   
