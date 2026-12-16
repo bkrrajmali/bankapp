@@ -1,0 +1,7 @@
+name: Bankapp CI/CD
+
+on: 
+  push:
+    branches: [prod]
+  workflow_dispatch: 
+  
