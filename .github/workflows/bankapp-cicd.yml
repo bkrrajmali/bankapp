@@ -13,9 +13,9 @@ env:
   IMAGE_TAG: latest
   FRONTEND_IMAGE: bank-frontend
   AWS_REGION: us-east-1
-  ECR_REGISTRY: 175157388210.dkr.ecr.us-east-1.amazonaws.com
-  BACKEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
-  FRONTEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:latest
+  ECR_REGISTRY: 716145798645.dkr.ecr.us-east-1.amazonaws.com
+  BACKEND_FULL: 716145798645.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
+  FRONTEND_FULL: 716145798645.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:latest
 
 jobs:
   build-deploy:
@@ -88,11 +88,11 @@ jobs:
           path: trivy-fs-report.txt
 
       - name: Sonar Analysis and Quality Gate
-        working-directory: backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        working-directory: backend
         run: |
-          mvn -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+          mvn -B -f backend/pom.xml test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.organization=bkrrajmali \
             -Dsonar.projectKey=bkrrajmali_novabank \
