@@ -84,8 +84,6 @@ jobs:
      - name: Sonar Analysis and Quality Gate
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        # Remove SONAR_HOST_URL if using SonarCloud (sonarcloud.io is the default)
-        SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
       run: |
         mvn -B -f backend/pom.xml verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.projectBaseDir=. \
