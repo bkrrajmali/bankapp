@@ -96,7 +96,7 @@ jobs:
             -Dsonar.organization=bkrrajmali \
             -Dsonar.projectKey=bkrrajmali_novabank \
             -Dsonar.projectName=novabank \
-            -Dsonar.sources=src/main/java,frontend/server.js,frontend/public \
+            -Dsonar.sources=src/main/java,server.js,public \
             -Dsonar.tests=src/test/java \
             -Dsonar.java.binaries=target/classes \
             -Dsonar.exclusions=**/node_modules/**,**/trivy-*.txt \
