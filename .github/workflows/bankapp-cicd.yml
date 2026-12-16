@@ -69,6 +69,11 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
           sudo apt-get update -y 
           sudo apt-get install trivy -y
+          
+     - name: File System Scan By Trivy
+       run: |
+         echo "Trivy Scan Started"
+         trivy fs --format table --output trivy-fs-report.txt  --severity HIGH,CRITICAL .
       
 
 
