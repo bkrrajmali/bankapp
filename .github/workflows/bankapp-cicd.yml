@@ -31,9 +31,9 @@ jobs:
         distribution: 'temurin'
         cache: 'maven'
 
-      - name: Maven Compile
-        working-directory: backend
-        run: |
+     - name: Maven Compile
+       working-directory: backend
+       run: |
           echo "This is Maven Compile Stage"
           mvn -B compile
         
