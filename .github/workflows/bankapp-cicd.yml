@@ -74,6 +74,14 @@ jobs:
        run: |
          echo "Trivy Scan Started"
          trivy fs --format table --output trivy-fs-report.txt  --severity HIGH,CRITICAL .
+         
+     - name: Upload Trivy FileSystem Report
+       if: always()
+       uses: actions/upload-artifact@v7
+       with:
+         name: trivy-fs-report
+         path: trivy-fs-report.txt
+     
       
 
 
