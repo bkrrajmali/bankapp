@@ -36,6 +36,24 @@ jobs:
        run: |
           echo "This is Maven Compile Stage"
           mvn -B compile
+          
+     - name: Maven Test
+       working-directory: backend
+       run: |
+          echo "This is Maven Compile Test"
+          mvn -B test
+
+     - name: Upload Test Reports
+       if: always()
+       uses: actions/upload-artifact@v7
+       with:
+         name: surefile-reports
+         path: backend/target/surefire-reports
+  
+     - name: Setup Node.js
+       uses: actions/setup-node@v4
+       with:
+         node-version: 24
         
 
 
