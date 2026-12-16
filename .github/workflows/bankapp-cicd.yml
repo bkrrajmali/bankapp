@@ -4,4 +4,25 @@ on:
   push:
     branches: [prod]
   workflow_dispatch: 
+
+permissions: 
+  contents: read
+
+env:
+ BACKEND_IMAGE:  bank-backend
+ IMAGE_TAG:      latest
+ FRONTEND_IMAGE: bank-frontend
+ AWS_REGION:     us-east-1
+ ECR_REGISTRY:  175157388210.dkr.ecr.us-east-1.amazonaws.com
+ BACKEND_FULL:  175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
+ FRONTEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/namk-frontend:latest
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+steps:
+  - name: CheckOut From Git
+    uses: actions/checkout@v7
+
+
   
