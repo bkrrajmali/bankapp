@@ -97,6 +97,5 @@ jobs:
             -Dsonar.organization=bkrrajmali \
             -Dsonar.projectKey=bkrrajmali_novabank \
             -Dsonar.projectName=novabank \
-            -Dsonar.exclusions=**/node_modules/**,**/trivy-*.txt \
             -Dsonar.qualitygate.wait=true \
             -Dsonar.qualitygate.timeout=60
