@@ -90,15 +90,13 @@ jobs:
       - name: Sonar Analysis and Quality Gate
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        working-directory: backend
         run: |
           mvn -B -f backend/pom.xml test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-            -Dsonar.projectBaseDir=. \
+            -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.organization=bkrrajmali \
             -Dsonar.projectKey=bkrrajmali_novabank \
             -Dsonar.projectName=novabank \
-            -Dsonar.sources=src/main/java,server.js,public \
-            -Dsonar.tests=src/test/java \
-            -Dsonar.java.binaries=target/classes \
             -Dsonar.exclusions=**/node_modules/**,**/trivy-*.txt \
             -Dsonar.qualitygate.wait=true \
             -Dsonar.qualitygate.timeout=60
