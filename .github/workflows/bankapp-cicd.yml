@@ -24,5 +24,12 @@ jobs:
      - name: CheckOut From Git
        uses: actions/checkout@v7
 
+     - name: Setup JDK21 and Maven
+       uses: actions/setup-java@v6
+       with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: 'maven'
+
 
   
