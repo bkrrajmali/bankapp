@@ -107,8 +107,8 @@ jobs:
       - name: Docker Build
         run: |
           echo "Docker Build Started"
-          docker build --pull -t ${BACKEND_IMAGE}:{IMAGE_TAG}  backend
-          docker build --pull -t ${FRONTEND_IMAGE}:{IMAGE_TAG}  frontend
+          docker build --pull -t ${BACKEND_IMAGE}:${IMAGE_TAG} backend
+          docker build --pull -t ${FRONTEND_IMAGE}:${IMAGE_TAG} frontend
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
@@ -118,8 +118,8 @@ jobs:
       - name: Docker PUSH to ECR
         run: |
           echo "Docker Push Started"
-          docker tag ${BACKEND_IMAGE}:{IMAGE_TAG} $BACKEND_FULL
-          docker tag ${FRONTEND_IMAGE}:{IMAGE_TAG} $FRONTEND_FULL
+          docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} $BACKEND_FULL
+          docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} $FRONTEND_FULL
           docker push $BACKEND_FULL
           docker push $FRONTEND_FULL
           
