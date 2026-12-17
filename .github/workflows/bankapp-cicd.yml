@@ -97,8 +97,7 @@ jobs:
             -Dsonar.organization=bkrrajmali \
             -Dsonar.projectKey=bkrrajmali_novabank \
             -Dsonar.projectName=novabank \
-            -Dsonar.qualitygate.wait=false \
-            -Dsonar.qualitygate.timeout=30
+            -Dsonar.qualitygate.wait=false
       
       - name: Maven Package
         working-directory: backend
