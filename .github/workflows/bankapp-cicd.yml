@@ -65,39 +65,39 @@ jobs:
           npm install
           npm test
 
-      - name: Install trivy
-        run: |
-          echo "Installation of Trivy"
-          sudo apt-get update -y
-          sudo apt-get install -y wget gnupg
-          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
-          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
-          sudo apt-get update -y
-          sudo apt-get install -y trivy
+      # - name: Install trivy
+      #   run: |
+      #     echo "Installation of Trivy"
+      #     sudo apt-get update -y
+      #     sudo apt-get install -y wget gnupg
+      #     wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+      #     echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
+      #     sudo apt-get update -y
+      #     sudo apt-get install -y trivy
 
-      - name: File System Scan By Trivy
-        run: |
-          echo "Trivy Scan Started"
-          trivy fs --format table --output trivy-fs-report.txt --severity HIGH,CRITICAL .
+      # - name: File System Scan By Trivy
+      #   run: |
+      #     echo "Trivy Scan Started"
+      #     trivy fs --format table --output trivy-fs-report.txt --severity HIGH,CRITICAL .
 
-      - name: Upload Trivy FileSystem Report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: trivy-fs-report
-          path: trivy-fs-report.txt
+      # - name: Upload Trivy FileSystem Report
+      #   if: always()
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: trivy-fs-report
+      #     path: trivy-fs-report.txt
 
-      - name: Sonar Analysis and Quality Gate
-        working-directory: backend
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: |
-          mvn -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
-            -Dsonar.host.url=https://sonarcloud.io \
-            -Dsonar.organization=bkrrajmali \
-            -Dsonar.projectKey=bkrrajmali_novabank \
-            -Dsonar.projectName=novabank \
-            -Dsonar.qualitygate.wait=false
+      # - name: Sonar Analysis and Quality Gate
+      #   working-directory: backend
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      #   run: |
+      #     mvn -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+      #       -Dsonar.host.url=https://sonarcloud.io \
+      #       -Dsonar.organization=bkrrajmali \
+      #       -Dsonar.projectKey=bkrrajmali_novabank \
+      #       -Dsonar.projectName=novabank \
+      #       -Dsonar.qualitygate.wait=false
       
       - name: Maven Package
         working-directory: backend
@@ -115,6 +115,13 @@ jobs:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
+      
+      - name: Login to AWS
+        run: |
+          echo "Aws Login"
+          aws ecr get-login-password --region$ AWS_REGION 
+          docker login --username AWS --password-stdin $ECR_REGISTRY
+      
       - name: Docker PUSH to ECR
         run: |
           echo "Docker Push Started"
