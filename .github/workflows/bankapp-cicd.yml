@@ -16,6 +16,7 @@ env:
   ECR_REGISTRY: 175157388210.dkr.ecr.us-east-1.amazonaws.com
   BACKEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
   FRONTEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:latest
+  EKS_CLUSTER: shop
 
 jobs:
   build-deploy:
