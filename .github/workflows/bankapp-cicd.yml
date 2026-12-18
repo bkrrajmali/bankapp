@@ -17,6 +17,7 @@ env:
   BACKEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-backend:latest
   FRONTEND_FULL: 175157388210.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:latest
   EKS_CLUSTER: shop
+  K8S_NAMESPACE: bank
 
 jobs:
   build-deploy:
@@ -44,7 +45,7 @@ jobs:
       - name: Maven Test
         working-directory: backend
         run: |
-          echo "This is Maven Compile Test"
+          echo "This is Maven Test Stage"
           mvn -B test
 
       - name: Upload Test Reports
@@ -99,30 +100,31 @@ jobs:
       #       -Dsonar.projectKey=bkrrajmali_novabank \
       #       -Dsonar.projectName=novabank \
       #       -Dsonar.qualitygate.wait=false
-      
+
       - name: Maven Package
         working-directory: backend
         run: |
-          echo "This is Maven Package Test"
-          mvn -B package
+          echo "This is Maven Package Stage"
+          mvn -B package -DskipTests
+
       - name: Docker Build
         run: |
           echo "Docker Build Started"
           docker build --pull -t ${BACKEND_IMAGE}:${IMAGE_TAG} backend
           docker build --pull -t ${FRONTEND_IMAGE}:${IMAGE_TAG} frontend
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
-      
-      - name: Login to AWS
+
+      - name: Login to AWS ECR
         run: |
-          echo "Aws Login"
-          aws ecr get-login-password --region$ AWS_REGION 
-          docker login --username AWS --password-stdin $ECR_REGISTRY
-      
+          echo "AWS ECR Login"
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+
       - name: Docker PUSH to ECR
         run: |
           echo "Docker Push Started"
@@ -130,10 +132,8 @@ jobs:
           docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} $FRONTEND_FULL
           docker push $BACKEND_FULL
           docker push $FRONTEND_FULL
+
       - name: Kubernetes Deployment
-        env:
-          EKS_CLUSTER: shop
-          K8S_NAMESPACE: bank
         run: |
           echo "AWS Login to EKS Started"
           aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
@@ -146,5 +146,3 @@ jobs:
           kubectl -n $K8S_NAMESPACE rollout restart deployment/backend deployment/frontend
           kubectl -n $K8S_NAMESPACE rollout status deployment/backend  --timeout=300s
           kubectl -n $K8S_NAMESPACE rollout status deployment/frontend --timeout=180s
-          
-
