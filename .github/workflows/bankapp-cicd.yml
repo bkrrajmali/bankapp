@@ -1,8 +1,8 @@
 name: Bankapp CI/CD
 
 on:
-  push:
-    # branches: [prod]
+  # push:
+  #   branches: [prod]
   workflow_dispatch:
 
 permissions:
