@@ -11,3 +11,7 @@ aws eks associate-access-policy --cluster-name demoeks --region us-east-1 \
   --principal-arn arn:aws:iam::175157388210:user/mine-jenkins \
   --policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy \
   --access-scope type=cluster
+
+
+aws secretsmanager get-secret-value --secret-id shop-db-login --region us-east-1 \
+  --query SecretString --output text | jq .
