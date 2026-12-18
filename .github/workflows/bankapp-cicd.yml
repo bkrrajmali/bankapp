@@ -129,5 +129,21 @@ jobs:
           docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} $FRONTEND_FULL
           docker push $BACKEND_FULL
           docker push $FRONTEND_FULL
+      - name: Kubernetes Deployment
+        env:
+          EKS_CLUSTER: shop
+          K8S_NAMESPACE: bank
+        run: |
+          echo "AWS Login to EKS Started"
+          aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
+          echo "Namespace and deployment in progress"
+          kubectl apply -f k8s-simple/ns.yaml
+          kubectl apply -f k8s-simple/secret.yaml
+          kubectl apply -f k8s-simple/backend.yaml
+          kubectl apply -f k8s-simple/frontend.yaml
+          # Same "latest" tag every time, so restart to pull the new images
+          kubectl -n $K8S_NAMESPACE rollout restart deployment/backend deployment/frontend
+          kubectl -n $K8S_NAMESPACE rollout status deployment/backend  --timeout=300s
+          kubectl -n $K8S_NAMESPACE rollout status deployment/frontend --timeout=180s
           
 
